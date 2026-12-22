@@ -4,7 +4,7 @@
 examples:
   mc2kicad.py text "Creeper Inside" --height 1.5 -o label.txt
   mc2kicad.py text "Creeper Inside" --font enchanting --height 1.5 -o label.txt
-  mc2kicad.py grid examples/gem.txt --px 0.5 --map "#=F.SilkS" --map "Y=F.Cu+F.Mask"
+  mc2kicad.py grid art.txt --px 0.5 --map "#=F.SilkS" --map "Y=F.Cu+F.Mask"
 """
 
 import argparse

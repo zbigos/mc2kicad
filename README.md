@@ -51,13 +51,23 @@ The enchanting table font has no digits or punctuation, so the script stops with
 
 ### Pixel art
 
-Draw your art in a text file, one character per block:
+Draw your art in a text file, one character per block. For example, `art.txt`:
+
+```text
+#####
+#.Y.#
+#YYY#
+#.Y.#
+#####
+```
+
+Then map each character to its layers:
 
 ```sh
-python mc2kicad.py grid examples/gem.txt --px 0.5 \
+python mc2kicad.py grid art.txt --px 0.5 \
   --map "#=F.SilkS" \
   --map "Y=F.Cu+F.Mask" \
-  -o gem.txt
+  -o art-paste.txt
 ```
 
 Characters you don't map are left empty. Without `--map`, `#` goes to `F.SilkS`.
