@@ -9,7 +9,6 @@ examples:
 
 import argparse
 import sys
-import urllib.request
 import uuid
 from pathlib import Path
 
@@ -18,11 +17,7 @@ from PIL import Image
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
-ATLAS_URL = (
-    "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/"
-    "1.20.4/assets/minecraft/textures/font/"
-)
-CACHE_DIR = Path.home() / ".cache" / "mc2kicad"
+FONT_DIR = Path(__file__).resolve().parent / "fonts"
 FONTS = {
     "default": "ascii.png",
     "enchanting": "ascii_sga.png",  # Standard Galactic Alphabet, letters only
@@ -73,14 +68,9 @@ LAYER_NAMES = {name for _, name, _ in LAYERS}
 
 
 def load_atlas(font):
-    """Return the font atlas as a boolean array, downloading it on first use."""
-    path = CACHE_DIR / FONTS[font]
-    if not path.exists():
-        with urllib.request.urlopen(ATLAS_URL + FONTS[font], timeout=30) as response:
-            data = response.read()
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-    return np.array(Image.open(path).convert("RGBA"))[:, :, 3] > 128
+    """Return the font atlas as a boolean array."""
+    image = Image.open(FONT_DIR / FONTS[font]).convert("RGBA")
+    return np.array(image)[:, :, 3] > 128
 
 
 def text_cells(text, font):

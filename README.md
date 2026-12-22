@@ -18,8 +18,6 @@ cd mc2kicad
 pip install -r requirements.txt
 ```
 
-The fonts are downloaded the first time you use them and cached in `~/.cache/mc2kicad`.
-
 ## Use
 
 1. Generate a file:
@@ -107,4 +105,4 @@ The output uses the KiCad 10 board format. Older versions may refuse to paste it
 
 ## Credits
 
-The fonts belong to Mojang. They aren't included here; the script downloads them from [InventivetalentDev/minecraft-assets](https://github.com/InventivetalentDev/minecraft-assets). This project isn't affiliated with Mojang or Microsoft.
+The font images in `fonts/` are from Minecraft 1.20.4 and belong to Mojang. They were taken from [InventivetalentDev/minecraft-assets](https://github.com/InventivetalentDev/minecraft-assets). This project isn't affiliated with Mojang or Microsoft.
